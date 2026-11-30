@@ -1,0 +1,31 @@
+device: cuda
+base_path: /dtu/blackhole/14/236500/dpr
+datasets: [squad]
+splits: [test]
+ks: [1, 5, 10]
+results_path: outputs/results_test_squad_scratch.csv
+cache_passage_vectors: false
+hydra:
+  job:
+    chdir: false
+  run:
+    dir: outputs/hydra/freeze_squad_scratch
+methods:
+  - name: squad_scratch_mean_seed0
+    type: dpr
+    model: encoder
+    model_overrides:
+      pooling_type: mean
+      checkpoint_path: /dtu/blackhole/14/236500/dpr/checkpoints/squad_scratch_mean_seed0.pt
+  - name: squad_scratch_mean_seed1
+    type: dpr
+    model: encoder
+    model_overrides:
+      pooling_type: mean
+      checkpoint_path: /dtu/blackhole/14/236500/dpr/checkpoints/squad_scratch_mean_seed1.pt
+  - name: squad_scratch_mean_seed2
+    type: dpr
+    model: encoder
+    model_overrides:
+      pooling_type: mean
+      checkpoint_path: /dtu/blackhole/14/236500/dpr/checkpoints/squad_scratch_mean_seed2.pt

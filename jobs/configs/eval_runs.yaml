@@ -1,0 +1,36 @@
+device: cuda
+base_path: /dtu/blackhole/14/236500/dpr
+datasets: [fiqa]
+splits: [validation]
+ks: [1, 5, 10]
+results_path: outputs/results_validation.csv
+cache_passage_vectors: false
+hydra:
+  job:
+    chdir: false
+  run:
+    dir: outputs/hydra/eval
+methods:
+  - name: tf_idf
+    type: tf_idf
+  - name: bm25
+    type: bm25
+    k1: 1.5
+    b: 0.75
+  - name: bert_untrained_cls
+    type: dpr
+    model: bert
+    model_overrides:
+      pooling_type: cls
+  - name: scratch_cls_seed0
+    type: dpr
+    model: encoder
+    model_overrides:
+      pooling_type: cls
+      checkpoint_path: /dtu/blackhole/14/236500/dpr/checkpoints/scratch_cls_seed0.pt
+  - name: bert_cls_seed0
+    type: dpr
+    model: bert
+    model_overrides:
+      pooling_type: cls
+      checkpoint_path: /dtu/blackhole/14/236500/dpr/checkpoints/bert_cls_seed0.pt

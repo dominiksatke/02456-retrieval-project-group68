@@ -1,0 +1,31 @@
+device: cuda
+base_path: /dtu/blackhole/14/236500/dpr
+datasets: [fiqa]
+splits: [test]
+ks: [1, 5, 10]
+results_path: outputs/results_test_fiqa_scratch.csv
+cache_passage_vectors: false
+hydra:
+  job:
+    chdir: false
+  run:
+    dir: outputs/hydra/freeze_fiqa_scratch
+methods:
+  - name: scratch_mean_seed0
+    type: dpr
+    model: encoder
+    model_overrides:
+      pooling_type: mean
+      checkpoint_path: /dtu/blackhole/14/236500/dpr/checkpoints/scratch_mean_seed0.pt
+  - name: scratch_mean_seed1
+    type: dpr
+    model: encoder
+    model_overrides:
+      pooling_type: mean
+      checkpoint_path: /dtu/blackhole/14/236500/dpr/checkpoints/scratch_mean_seed1.pt
+  - name: scratch_mean_seed2
+    type: dpr
+    model: encoder
+    model_overrides:
+      pooling_type: mean
+      checkpoint_path: /dtu/blackhole/14/236500/dpr/checkpoints/scratch_mean_seed2.pt

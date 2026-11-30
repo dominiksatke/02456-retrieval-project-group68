@@ -30,3 +30,25 @@ src/
 ├── training/     DPR loss and trainer.
 └── evaluation/   Recall metric.
 ```
+
+## Reproducing the report
+
+All runs were done on the DTU HPC cluster (LSF, one Tesla V100). The job scripts are in `jobs/`, the configs for the final test runs in `jobs/configs/`. The scripts use paths from our HPC setup (`~/jobs`, `~/venv_dl`, checkpoints on scratch), so change these to your own.
+
+Setup on the HPC:
+
+    module load python3/3.11.9
+    source ~/venv_dl/bin/activate
+
+Training (one script per model, e.g.):
+
+    bsub < jobs/bert_cls_seed0.sh
+
+Final test runs (one per dataset and model type):
+
+    python main.py --config-dir jobs/configs --config-name freeze_fiqa
+    python main.py --config-dir jobs/configs --config-name freeze_squad
+    python main.py --config-dir jobs/configs --config-name freeze_fiqa_scratch
+    python main.py --config-dir jobs/configs --config-name freeze_squad_scratch
+
+The data are downloaded on first use.
