@@ -1,6 +1,6 @@
-# 02456 Retrieval Project
+# 02456 Retrieval Project (Group 68)
 
-Starter code for information retrieval project work in the 02456 Deep Learning course (Fall 2026).
+Lexical (TF-IDF, BM25) and dense (DPR) passage retrieval on FiQA and SQuAD, for 02456 Deep Learning (Fall 2026).
 
 ## Setup
 
@@ -13,22 +13,27 @@ pip install -r requirements.txt
 ## Usage
 
 ```bash
-python main.py            # Run TF-IDF on FIQA
-python main.py top_k=20   # Override a config value
+python main.py                              # Evaluate the methods in config/experiment.yaml (validation split)
+python main.py 'datasets=[fiqa]' 'ks=[10]'  # Override config values
+python main.py 'splits=[test]'              # Test split, only for final models
+python train_dpr.py                         # Train a DPR model (settings in config/fiqa_train.yaml)
 ```
 
-This prints recall@k for the train, validation and test splits. Settings are managed with Hydra in `config/`.
+`main.py` appends P@k, R@k and MRR@k for every method to `outputs/results.csv`. Settings are managed with Hydra in `config/`. Data are downloaded to `retrieval_data/` on first use; delete `retrieval_data/squad` if it was created before the SQuAD validation/test split was added.
 
 ## Structure
 
 ```
-config/           Experiment, dataset, retriever, and model settings.
-main.py           Runs retrieval using TF-IDF and a preliminary evaluation pipeline.
+config/           Experiment, training, dataset and model settings.
+jobs/             HPC job scripts and the configs of the final test runs.
+main.py           Runs every method in config/experiment.yaml and writes the results table.
+train_dpr.py      Trains the DPR query and passage encoders.
 src/
-├── data_utils/   Dataset loading, corpus, document and query classes.
-├── retrievers/   Retriever base class, TF-IDF, BM25 and DPR.
+├── data_utils/   Dataset loading, corpus, tokenization and the DPR batch sampler.
+├── retrievers/   Retriever base class, TF-IDF, BM25, DPR and the encoders.
 ├── training/     DPR loss and trainer.
-└── evaluation/   Recall metric.
+├── evaluation/   Metrics (P@k, R@k, MRR@k) and the validation function.
+└── visualization/ Attention-map plots.
 ```
 
 ## Reproducing the report
